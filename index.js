@@ -4,6 +4,8 @@ import isJpg from 'is-jpg';
 import isPng from 'is-png';
 import avifenc from '@vheemstra/avifenc-bin';
 
+const formatCicp = ({p = 2, t = 2, m = 2}) => `${p}/${t}/${m}`;
+
 const imageminAvifenc = (options = {}) => input => {
 	options = {...options};
 
@@ -50,7 +52,7 @@ const imageminAvifenc = (options = {}) => input => {
 				return ['p', 't', 'm'].includes(k) && typeof v === 'number'
 			}).length >= 2
 		) {
-			args.push('--cicp', `${options.cicp.p}/${options.cicp.t}/${options.cicp.m}`);
+			args.push('--cicp', formatCicp(options.cicp));
 		}
 	}
 	if (typeof options.nclx === 'object') {
@@ -63,7 +65,7 @@ const imageminAvifenc = (options = {}) => input => {
 				return ['p', 't', 'm'].includes(k) && typeof v === 'number'
 			}).length >= 2
 		) {
-			args.push('--nclx', `${options.nclx.p}/${options.nclx.t}/${options.nclx.m}`);
+			args.push('--nclx', formatCicp(options.nclx));
 		}
 	}
 
